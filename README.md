@@ -80,8 +80,8 @@ will be published here.
 
 ## 8. Author
 
-[Your Name]
+Tram Tran
 
 Quality Control Engineer
 
-[LinkedIn URL]
+[[LinkedIn URL]](https://www.linkedin.com/in/maitram1302/)
