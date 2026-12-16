@@ -3,8 +3,8 @@
 | Item | Value |
 |---|---|
 | Document ID | TC-SAUCE-001 |
-| Version | 1.0 |
-| Status | Draft — Not Run |
+| Version | 1.1 |
+| Status | Revised design — Not Run |
 | Application | https://www.saucedemo.com/ |
 | Scope | 40 functional manual test cases |
 
@@ -18,6 +18,8 @@
 - [Risk Assessment](../senior-qa/risk-assessment.md)
 
 Use Chrome desktop as the primary manual environment. Record actual browser, OS, date and evidence during execution. Start each case and each data variation in an independent context unless the case explicitly tests session continuity. Use only public demo credentials and fictional customer data. A shared or partial automation ID is planned coverage, not implemented coverage. Extensions are proposed only. A dash in Risk IDs means no explicit risk mapping in the design baseline.
+
+Common cleanup: capture evidence, close the browser context after each case/variation, and never reuse its session unless continuity is explicitly under test. Automation labels distinguish Full, Partial, Proposed Extension and Not Planned; shared workflow steps are Partial unless explicitly asserted.
 
 Pass only when all applicable expected results and required variations pass; Fail for a confirmed mismatch; Blocked for a dependency; Not Applicable only with documented justification. Record variation-level results separately. Unknown business rules remain exploratory observations.
 
@@ -41,6 +43,15 @@ Pass only when all applicable expected results and required variations pass; Fai
 | TD-PROD-002 | Sauce Labs Bike Light |
 | TD-PROD-003 | Sauce Labs Bolt T-Shirt |
 
+| TD-INV-001 | All available products, captured at execution |
+| TD-SORT-001 | Name (A to Z) |
+| TD-SORT-002 | Name (Z to A) |
+| TD-SORT-003 | Price (low to high) |
+| TD-SORT-004 | Price (high to low) |
+| TD-URL-001 | Protected-page dataset below |
+| TD-CART-001 | Empty cart |
+| TD-CART-002 | All distinct available products |
+
 Protected-page dataset (derived, verify routes during setup): `/inventory.html`, `/inventory-item.html?id=4`, `/cart.html`, `/checkout-step-one.html`, `/checkout-step-two.html`, `/checkout-complete.html`. Use the actual product detail URL captured during setup if different. Prices and inventory count are captured at execution, not hardcoded.
 
 ## 3. Detailed test cases
@@ -56,6 +67,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-001 |
 | Priority | P0 |
 | Test Design Technique | EP, DT, ST |
+| Test Design Condition IDs | A1, EP-A01, ST-S01 |
 | Test Data IDs / variations | TD-AUTH-001 |
 | Preconditions | Fresh unauthenticated browser context; login page open unless navigating directly. |
 | Automation Candidate | Yes — AUTO-001 |
@@ -77,6 +89,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-002 |
 | Priority | P1 |
 | Test Design Technique | EP, DT |
+| Test Design Condition IDs | A2, EP-A02, ST-S02 |
 | Test Data IDs / variations | TD-AUTH-003 |
 | Preconditions | Fresh unauthenticated browser context; login page open unless navigating directly. |
 | Automation Candidate | No — manual baseline |
@@ -98,6 +111,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-002 |
 | Priority | P1 |
 | Test Design Technique | EP, DT |
+| Test Design Condition IDs | A3, EP-A03, ST-S02 |
 | Test Data IDs / variations | TD-AUTH-004 |
 | Preconditions | Fresh unauthenticated browser context; login page open unless navigating directly. |
 | Automation Candidate | Yes — AUTO-002 |
@@ -119,6 +133,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-002 |
 | Priority | P1 |
 | Test Design Technique | EP, DT |
+| Test Design Condition IDs | A4, EP-A04 |
 | Test Data IDs / variations | TD-AUTH-002 |
 | Preconditions | Fresh unauthenticated browser context; login page open unless navigating directly. |
 | Automation Candidate | Yes — AUTO-003 |
@@ -140,6 +155,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-003 |
 | Priority | P1 |
 | Test Design Technique | EP, DT |
+| Test Design Condition IDs | A5, A7, EP-A05 |
 | Test Data IDs / variations | TD-AUTH-005, TD-AUTH-007 |
 | Preconditions | Fresh unauthenticated browser context; login page open unless navigating directly. |
 | Automation Candidate | Yes — AUTO-004 (shared) |
@@ -150,7 +166,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Step | Test action | Expected result |
 |---:|---|---|
 | 1 | Leave username empty and enter the valid password; submit | Username-required feedback appears; login is blocked. |
-| 2 | Reset login form and submit both fields empty | Required-field feedback appears; login is blocked. Record which message appears without assuming precedence. |
+| 2 | Start a fresh browser context, repeat login-page setup and submit both fields empty | Required-field feedback appears; login is blocked. Record which message appears without assuming precedence. |
 
 #### TC-AUTH-006 — Empty password
 
@@ -161,6 +177,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-003 |
 | Priority | P1 |
 | Test Design Technique | EP, DT |
+| Test Design Condition IDs | A6, EP-A06 |
 | Test Data IDs / variations | TD-AUTH-006 |
 | Preconditions | Fresh unauthenticated browser context; login page open unless navigating directly. |
 | Automation Candidate | Yes — AUTO-004 (shared) |
@@ -182,6 +199,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | — |
 | Priority | P1 |
 | Test Design Technique | UI |
+| Test Design Condition IDs | N/A — supplementary requirement verification |
 | Test Data IDs / variations | TD-AUTH-001 |
 | Preconditions | Fresh unauthenticated browser context; login page open unless navigating directly. |
 | Automation Candidate | No — manual baseline |
@@ -203,7 +221,8 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-002 |
 | Priority | P0 |
 | Test Design Technique | ST, EG |
-| Test Data IDs / variations | TD-AUTH-001 (not submitted) |
+| Test Design Condition IDs | ST-S03 |
+| Test Data IDs / variations | TD-AUTH-001 (not submitted); TD-URL-001 |
 | Preconditions | Fresh unauthenticated browser context; login page open unless navigating directly. |
 | Automation Candidate | No — manual baseline |
 | Status | Not Run |
@@ -226,6 +245,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | — |
 | Priority | P0 |
 | Test Design Technique | Functional |
+| Test Design Condition IDs | N/A — supplementary requirement verification |
 | Test Data IDs / variations | TD-AUTH-001 |
 | Preconditions | Fresh context; log in with TD-AUTH-001; inventory open and cart empty. |
 | Automation Candidate | Yes — AUTO-005 |
@@ -247,7 +267,8 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-004 |
 | Priority | P1 |
 | Test Design Technique | UI |
-| Test Data IDs / variations | TD-PROD-001 to TD-PROD-003; all displayed products |
+| Test Design Condition IDs | N/A — supplementary requirement verification |
+| Test Data IDs / variations | TD-PROD-001 to TD-PROD-003; TD-INV-001 |
 | Preconditions | Fresh context; log in with TD-AUTH-001; inventory open and cart empty. |
 | Automation Candidate | Yes — AUTO-005 (partial) |
 | Status | Not Run |
@@ -268,6 +289,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-004 |
 | Priority | P1 |
 | Test Design Technique | Functional |
+| Test Design Condition IDs | N/A — supplementary requirement verification |
 | Test Data IDs / variations | TD-PROD-001 to TD-PROD-003 |
 | Preconditions | Fresh context; log in with TD-AUTH-001; inventory open and cart empty. |
 | Automation Candidate | No — manual baseline |
@@ -290,6 +312,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | — |
 | Priority | P2 |
 | Test Design Technique | Functional |
+| Test Design Condition IDs | N/A — supplementary requirement verification |
 | Test Data IDs / variations | TD-PROD-001 |
 | Preconditions | Fresh context; log in with TD-AUTH-001; inventory open and cart empty. |
 | Automation Candidate | No — manual baseline |
@@ -311,7 +334,8 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-005 |
 | Priority | P2 |
 | Test Design Technique | EP |
-| Test Data IDs / variations | All displayed products; name ascending |
+| Test Design Condition IDs | EG-003, EP-I01 |
+| Test Data IDs / variations | TD-INV-001, TD-SORT-001, TD-SORT-002 |
 | Preconditions | Fresh context; log in with TD-AUTH-001; inventory open and cart empty. |
 | Automation Candidate | Yes — AUTO-006 |
 | Status | Not Run |
@@ -320,8 +344,10 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 
 | Step | Test action | Expected result |
 |---:|---|---|
-| 1 | Record all product names and prices; independently sort names ascending | Expected sequence and baseline product set are recorded. |
-| 2 | Select Name (A to Z) | Displayed names match expected ascending sequence; product set and associated prices are unchanged. |
+| 1 | Record all product identities, names, descriptions, images and numeric prices; record current cart selection | Independent baseline and expected target order are available. |
+| 2 | Select Name (Z to A) and verify its order differs from target | Opposite order is correct; if indistinguishable, document blocked transition. |
+| 3 | Select Name (A to Z) | Correct alphabetical or numeric target order; equal-price tie order is unspecified. |
+| 4 | Repeat opposite-to-target transition | Both orders remain correct; no missing or duplicated products, changed attributes or cart selections. |
 
 #### TC-INV-006 — Name Z–A
 
@@ -332,7 +358,8 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-005 |
 | Priority | P2 |
 | Test Design Technique | EP |
-| Test Data IDs / variations | All displayed products; name descending |
+| Test Design Condition IDs | EG-003, EP-I01 |
+| Test Data IDs / variations | TD-INV-001, TD-SORT-002, TD-SORT-001 |
 | Preconditions | Fresh context; log in with TD-AUTH-001; inventory open and cart empty. |
 | Automation Candidate | Yes — AUTO-006 |
 | Status | Not Run |
@@ -341,8 +368,10 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 
 | Step | Test action | Expected result |
 |---:|---|---|
-| 1 | Record all product names and prices; independently sort names descending | Expected sequence and baseline product set are recorded. |
-| 2 | Select Name (Z to A) | Displayed names match expected descending sequence; product set and associated prices are unchanged. |
+| 1 | Record all product identities, names, descriptions, images and numeric prices; record current cart selection | Independent baseline and expected target order are available. |
+| 2 | Select Name (A to Z) and verify its order differs from target | Opposite order is correct; if indistinguishable, document blocked transition. |
+| 3 | Select Name (Z to A) | Correct alphabetical or numeric target order; equal-price tie order is unspecified. |
+| 4 | Repeat opposite-to-target transition | Both orders remain correct; no missing or duplicated products, changed attributes or cart selections. |
 
 #### TC-INV-007 — Price low to high
 
@@ -353,7 +382,8 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-005 |
 | Priority | P2 |
 | Test Design Technique | EP |
-| Test Data IDs / variations | All displayed products; price ascending |
+| Test Design Condition IDs | EG-003, EP-I02 |
+| Test Data IDs / variations | TD-INV-001, TD-SORT-003, TD-SORT-004 |
 | Preconditions | Fresh context; log in with TD-AUTH-001; inventory open and cart empty. |
 | Automation Candidate | Yes — AUTO-007 |
 | Status | Not Run |
@@ -362,8 +392,10 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 
 | Step | Test action | Expected result |
 |---:|---|---|
-| 1 | Record all names and numeric prices; calculate ascending price sequence | Expected sequence is recorded. |
-| 2 | Select Price (low to high) | Prices are numerically nondecreasing; product set and name-price associations remain unchanged; equal-price tie order is not prescribed. |
+| 1 | Record all product identities, names, descriptions, images and numeric prices; record current cart selection | Independent baseline and expected target order are available. |
+| 2 | Select Price (high to low) and verify its order differs from target | Opposite order is correct; if indistinguishable, document blocked transition. |
+| 3 | Select Price (low to high) | Correct alphabetical or numeric target order; equal-price tie order is unspecified. |
+| 4 | Repeat opposite-to-target transition | Both orders remain correct; no missing or duplicated products, changed attributes or cart selections. |
 
 #### TC-INV-008 — Price high to low
 
@@ -374,7 +406,8 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-005 |
 | Priority | P2 |
 | Test Design Technique | EP |
-| Test Data IDs / variations | All displayed products; price descending |
+| Test Design Condition IDs | EG-003, EP-I02 |
+| Test Data IDs / variations | TD-INV-001, TD-SORT-004, TD-SORT-003 |
 | Preconditions | Fresh context; log in with TD-AUTH-001; inventory open and cart empty. |
 | Automation Candidate | Yes — AUTO-007 |
 | Status | Not Run |
@@ -383,8 +416,10 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 
 | Step | Test action | Expected result |
 |---:|---|---|
-| 1 | Record all names and numeric prices; calculate descending price sequence | Expected sequence is recorded. |
-| 2 | Select Price (high to low) | Prices are numerically nonincreasing; product set and name-price associations remain unchanged; equal-price tie order is not prescribed. |
+| 1 | Record all product identities, names, descriptions, images and numeric prices; record current cart selection | Independent baseline and expected target order are available. |
+| 2 | Select Price (low to high) and verify its order differs from target | Opposite order is correct; if indistinguishable, document blocked transition. |
+| 3 | Select Price (high to low) | Correct alphabetical or numeric target order; equal-price tie order is unspecified. |
+| 4 | Repeat opposite-to-target transition | Both orders remain correct; no missing or duplicated products, changed attributes or cart selections. |
 
 ### Shopping Cart
 
@@ -397,7 +432,8 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-006, PR-008 |
 | Priority | P0 |
 | Test Design Technique | ST, BVA |
-| Test Data IDs / variations | TD-PROD-001 |
+| Test Design Condition IDs | BVA-001, BVA-002, ST-C01 |
+| Test Data IDs / variations | TD-PROD-001; TD-CART-001 |
 | Preconditions | Fresh context; log in with TD-AUTH-001; inventory open and cart empty. |
 | Automation Candidate | Yes — AUTO-008 |
 | Status | Not Run |
@@ -406,8 +442,9 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 
 | Step | Test action | Expected result |
 |---:|---|---|
-| 1 | Click Add to cart on Backpack | Control changes to Remove and badge represents one selected product. |
-| 2 | Open cart | Exactly the selected product appears with quantity one. |
+| 1 | Open cart, verify no product lines and no positive badge, then return to inventory | Initial cart is empty. |
+| 2 | Click Add to cart on Backpack | Control changes to Remove and badge represents one selected product. |
+| 3 | Open cart | Exactly the selected product appears with quantity one. |
 
 #### TC-CART-002 — Add from details
 
@@ -418,6 +455,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-006, PR-008 |
 | Priority | P1 |
 | Test Design Technique | ST |
+| Test Design Condition IDs | ST-C02 |
 | Test Data IDs / variations | TD-PROD-002 |
 | Preconditions | Fresh context; log in with TD-AUTH-001; inventory open and cart empty. |
 | Automation Candidate | No — manual baseline |
@@ -439,7 +477,8 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-006, PR-007, PR-008 |
 | Priority | P0 |
 | Test Design Technique | ST, BVA, EG |
-| Test Data IDs / variations | TD-PROD-001, TD-PROD-002; all available distinct products |
+| Test Design Condition IDs | BVA-003, BVA-004, BVA-006, EG-005, ST-C03, ST-C08 |
+| Test Data IDs / variations | TD-PROD-001, TD-PROD-002; TD-CART-001; TD-CART-002, TD-INV-001 |
 | Preconditions | Fresh context; log in with TD-AUTH-001; inventory open and cart empty. |
 | Automation Candidate | Yes — AUTO-010 (partial) |
 | Status | Not Run |
@@ -448,10 +487,12 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 
 | Step | Test action | Expected result |
 |---:|---|---|
-| 1 | Count available distinct products N; add two different products | Both selections are retained; badge equals two. |
-| 2 | Add remaining distinct products, checking at N-1 and N when reachable | Cart count matches selections at each boundary; all N products can be selected once. |
-| 3 | Revisit a selected product and inspect its action | Remove is offered instead of another Add; no duplicate line is created. |
-| 4 | Open cart and compare selected identities | Exactly N distinct lines with quantity one each are present. |
+| 1 | Capture all N product names, descriptions and prices; inspect empty cart | Independent baseline; zero selected products. |
+| 2 | Add first product, then a second distinct product | Counts are one then two; selections match. |
+| 3 | Add remaining products, inspecting N-1 and N when reachable | Exact distinct counts and badge; record overlapping boundaries. |
+| 4 | Revisit selected product | Remove replaces Add; no duplicate selection. |
+| 5 | Inspect every cart line against baseline | All N names, descriptions, prices and quantities of one match; no extra lines. |
+| 6 | Remove and re-add one product twice, checking cart after each action | Counts alternate N-1 and N; correct identities, attributes, quantities and badge throughout. |
 
 #### TC-CART-004 — Remove from inventory and details
 
@@ -462,6 +503,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-007, PR-008 |
 | Priority | P1 |
 | Test Design Technique | ST |
+| Test Design Condition IDs | ST-C04 |
 | Test Data IDs / variations | TD-PROD-001, TD-PROD-002 |
 | Preconditions | Fresh context; log in with TD-AUTH-001; inventory open and cart empty. |
 | Automation Candidate | No — manual baseline |
@@ -485,6 +527,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-007, PR-008 |
 | Priority | P1 |
 | Test Design Technique | ST, BVA, EG |
+| Test Design Condition IDs | BVA-005, EG-005, ST-C05, ST-C06 |
 | Test Data IDs / variations | TD-PROD-001, TD-PROD-002 |
 | Preconditions | Fresh authenticated context; add TD-PROD-001 and TD-PROD-002; open cart. |
 | Automation Candidate | Yes — AUTO-009 |
@@ -497,6 +540,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | 1 | Remove Backpack on cart page | Only Bike Light remains; badge equals one. |
 | 2 | Remove Bike Light | Cart contains no product lines; badge does not indicate a positive count. |
 | 3 | Return to inventory | Both products offer Add to cart. |
+| 4 | Add Backpack, open cart and remove it; repeat twice | Each cycle moves from zero to one to zero without duplicates or stale badge. |
 
 #### TC-CART-006 — Cart product information
 
@@ -507,6 +551,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-007 |
 | Priority | P0 |
 | Test Design Technique | Functional |
+| Test Design Condition IDs | N/A — supplementary requirement verification |
 | Test Data IDs / variations | TD-PROD-001, TD-PROD-002 |
 | Preconditions | Fresh context; log in with TD-AUTH-001; inventory open and cart empty. |
 | Automation Candidate | Yes — AUTO-010 |
@@ -529,6 +574,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-009 |
 | Priority | P1 |
 | Test Design Technique | ST, EG |
+| Test Design Condition IDs | EG-004, ST-C07 |
 | Test Data IDs / variations | TD-PROD-001, TD-PROD-002 |
 | Preconditions | Fresh authenticated context; add TD-PROD-001 and TD-PROD-002; open cart. |
 | Automation Candidate | No — manual baseline |
@@ -551,6 +597,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-014 (related) |
 | Priority | P0 |
 | Test Design Technique | ST |
+| Test Design Condition IDs | ST-O01 |
 | Test Data IDs / variations | TD-PROD-001 |
 | Preconditions | Fresh authenticated context; add TD-PROD-001 and open cart. |
 | Automation Candidate | Yes — AUTO-013 (partial) |
@@ -574,6 +621,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | — |
 | Priority | P0 |
 | Test Design Technique | UI |
+| Test Design Condition IDs | N/A — supplementary requirement verification |
 | Test Data IDs / variations | TD-CHK-001 (field reference) |
 | Preconditions | Fresh authenticated context; add TD-PROD-001, open cart and click Checkout. |
 | Automation Candidate | Yes — AUTO-013 (partial) |
@@ -595,6 +643,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-010, PR-019 |
 | Priority | P1 |
 | Test Design Technique | EP, DT |
+| Test Design Condition IDs | C2, C8, EP-C01, ST-O02 |
 | Test Data IDs / variations | TD-CHK-002, TD-CHK-005 |
 | Preconditions | Fresh authenticated context; add TD-PROD-001, open cart and click Checkout. |
 | Automation Candidate | Yes — AUTO-011 |
@@ -605,7 +654,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Step | Test action | Expected result |
 |---:|---|---|
 | 1 | Enter last name and postal code only; click Continue | First-name validation feedback appears; overview is not reached. |
-| 2 | Reset form and submit all fields empty | Required-field feedback appears; overview is not reached; record message precedence. |
+| 2 | Start a fresh browser context, repeat checkout setup and submit all fields empty | Required-field feedback appears; overview is not reached; record message precedence. |
 
 #### TC-CHK-003 — Missing last name
 
@@ -616,6 +665,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-010, PR-019 |
 | Priority | P1 |
 | Test Design Technique | EP, DT |
+| Test Design Condition IDs | C3, EP-C02, ST-O02 |
 | Test Data IDs / variations | TD-CHK-003 |
 | Preconditions | Fresh authenticated context; add TD-PROD-001, open cart and click Checkout. |
 | Automation Candidate | No — manual baseline |
@@ -636,6 +686,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-010, PR-019 |
 | Priority | P1 |
 | Test Design Technique | EP, DT |
+| Test Design Condition IDs | C4, EP-C03, ST-O02 |
 | Test Data IDs / variations | TD-CHK-004 |
 | Preconditions | Fresh authenticated context; add TD-PROD-001, open cart and click Checkout. |
 | Automation Candidate | Yes — AUTO-012 |
@@ -656,6 +707,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-011 |
 | Priority | P0 |
 | Test Design Technique | EP, DT |
+| Test Design Condition IDs | C1, EP-C04, ST-O03 |
 | Test Data IDs / variations | TD-CHK-001 |
 | Preconditions | Fresh authenticated context; add TD-PROD-001, open cart and click Checkout. |
 | Automation Candidate | Yes — AUTO-013 (partial) |
@@ -677,6 +729,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | — |
 | Priority | P2 |
 | Test Design Technique | ST |
+| Test Design Condition IDs | EG-010, ST-O04 |
 | Test Data IDs / variations | TD-PROD-001 |
 | Preconditions | Fresh authenticated context; add TD-PROD-001, open cart and click Checkout. |
 | Automation Candidate | No — manual baseline |
@@ -688,6 +741,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 |---:|---|---|
 | 1 | Click Cancel | Shopping Cart page opens. |
 | 2 | Inspect cart | Previously selected product remains present (navigation consistency check). |
+| 3 | Restart checkout and submit TD-CHK-001 | Information page opens and valid data reaches overview. |
 
 ### Order Overview
 
@@ -700,6 +754,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-012 |
 | Priority | P0 |
 | Test Design Technique | Functional |
+| Test Design Condition IDs | CAL-004 |
 | Test Data IDs / variations | TD-PROD-001, TD-PROD-002; TD-CHK-001 |
 | Preconditions | Fresh authenticated context; add TD-PROD-001 and TD-PROD-002; record cart names, descriptions, prices and quantities; checkout with TD-CHK-001. |
 | Automation Candidate | Yes — AUTO-013 (item checks only) |
@@ -721,7 +776,8 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-013 |
 | Priority | P0 |
 | Test Design Technique | CAL, EG |
-| Test Data IDs / variations | TD-PROD-001; TD-PROD-001 + TD-PROD-002; TD-CHK-001 |
+| Test Design Condition IDs | CAL-001, CAL-002, CAL-003, EG-011 |
+| Test Data IDs / variations | TD-PROD-001 (A); TD-PROD-001 + TD-PROD-002 (B); both then remove TD-PROD-002 (C); TD-CHK-001 |
 | Preconditions | Fresh context; log in with TD-AUTH-001; inventory open and cart empty. |
 | Automation Candidate | Proposed extension — Extension: AUTO-013 |
 | Status | Not Run |
@@ -730,10 +786,11 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 
 | Step | Test action | Expected result |
 |---:|---|---|
-| 1 | For each single/multiple-product variation, record listing prices, add products, record cart quantities and proceed to overview with valid checkout data | Overview opens and independent baseline is available. |
-| 2 | Calculate subtotal using recorded prices multiplied by quantities in integer cents | Displayed subtotal equals independently calculated subtotal. |
-| 3 | Record displayed tax and add it to expected subtotal | Tax amount is displayed; total equals expected subtotal plus displayed tax to currency precision. |
-| 4 | Reset state before next variation | Next variation starts with an empty cart; tax-rate correctness remains unverified. |
+| 1 | For each A/B/C variation start fresh, capture listing prices and record intended selections with quantity one; in C remove Bike Light before checkout | Independent ledger reflects intended remaining products. |
+| 2 | Inspect cart against ledger, then submit valid checkout data | Exact identities, prices and quantities of one; overview opens. |
+| 3 | Compare overview lines against ledger and calculate subtotal in integer cents from listing prices and expected quantities | No extra or missing lines; displayed subtotal matches independent subtotal. |
+| 4 | Record numeric displayed tax and calculate expected total in cents | Displayed total equals independent subtotal plus displayed tax; tax rate remains unverified. |
+| 5 | Close context and repeat for next variation | Each variation has independent evidence and result. |
 
 #### TC-ORD-003 — Cancel order overview
 
@@ -744,6 +801,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | — |
 | Priority | P2 |
 | Test Design Technique | ST |
+| Test Design Condition IDs | EG-010, ST-O05 |
 | Test Data IDs / variations | TD-PROD-001; TD-CHK-001 |
 | Preconditions | Fresh authenticated context; add TD-PROD-001; checkout with TD-CHK-001 and open overview. |
 | Automation Candidate | No — manual baseline |
@@ -755,6 +813,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 |---:|---|---|
 | 1 | Click Cancel on overview | Inventory page opens; order is not completed. |
 | 2 | Inspect resulting page | No successful order confirmation is presented. |
+| 3 | Restart checkout; record retained selections, normalize to one intended product if needed, and submit valid data | Checkout can be restarted and overview opens; unconfirmed cancellation persistence is observational. |
 
 #### TC-ORD-004 — Complete order
 
@@ -765,6 +824,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-014 |
 | Priority | P0 |
 | Test Design Technique | ST, Use Case |
+| Test Design Condition IDs | ST-O06 |
 | Test Data IDs / variations | TD-PROD-001; TD-CHK-001 |
 | Preconditions | Fresh authenticated context; add TD-PROD-001; checkout with TD-CHK-001 and open overview. |
 | Automation Candidate | Yes — AUTO-013 |
@@ -788,6 +848,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-015, PR-014 (related) |
 | Priority | P0 |
 | Test Design Technique | Functional, ST |
+| Test Design Condition IDs | ST-O06 |
 | Test Data IDs / variations | TD-PROD-001; TD-CHK-001 |
 | Preconditions | Fresh authenticated context; add TD-PROD-001; checkout with TD-CHK-001; click Finish once. |
 | Automation Candidate | Yes — AUTO-013 |
@@ -809,6 +870,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-016 |
 | Priority | P1 |
 | Test Design Technique | ST |
+| Test Design Condition IDs | ST-O07, ST-O08 |
 | Test Data IDs / variations | TD-PROD-001; TD-CHK-001 |
 | Preconditions | Fresh authenticated context; add TD-PROD-001; checkout with TD-CHK-001; click Finish once. |
 | Automation Candidate | No — manual baseline |
@@ -833,7 +895,8 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-017 |
 | Priority | P0 |
 | Test Design Technique | ST |
-| Test Data IDs / variations | TD-AUTH-001 |
+| Test Design Condition IDs | ST-S04 |
+| Test Data IDs / variations | TD-AUTH-001; TD-URL-001 |
 | Preconditions | Fresh context; log in with TD-AUTH-001; inventory open and cart empty. |
 | Automation Candidate | Yes — AUTO-014 |
 | Status | Not Run |
@@ -844,7 +907,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 |---:|---|---|
 | 1 | Open navigation menu | Logout option is available. |
 | 2 | Click Logout | Login page opens and authenticated session is terminated from the observable UI perspective. |
-| 3 | Open a protected URL | Protected functionality is denied without re-authentication. |
+| 3 | Open one representative protected URL (TD-URL-001); record as manual session check only | Protected functionality is denied without re-authentication. |
 
 #### TC-SESSION-002 — Protected URL after logout
 
@@ -855,7 +918,8 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-017 |
 | Priority | P0 |
 | Test Design Technique | ST, EG |
-| Test Data IDs / variations | TD-AUTH-001 |
+| Test Design Condition IDs | EG-013, ST-S05 |
+| Test Data IDs / variations | TD-AUTH-001; TD-URL-001 |
 | Preconditions | Fresh context; log in with TD-AUTH-001; inventory open and cart empty. |
 | Automation Candidate | Proposed extension — Extension: AUTO-014 |
 | Status | Not Run |
@@ -876,6 +940,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-017 |
 | Priority | P0 |
 | Test Design Technique | ST, EG |
+| Test Design Condition IDs | EG-013, ST-S06 |
 | Test Data IDs / variations | TD-AUTH-001 |
 | Preconditions | Fresh context; log in with TD-AUTH-001; inventory open and cart empty. |
 | Automation Candidate | No — manual baseline |
@@ -898,6 +963,7 @@ Protected-page dataset (derived, verify routes during setup): `/inventory.html`,
 | Risk IDs | PR-017 |
 | Priority | P1 |
 | Test Design Technique | ST |
+| Test Design Condition IDs | ST-S07 |
 | Test Data IDs / variations | TD-AUTH-001 |
 | Preconditions | Fresh context; log in with TD-AUTH-001; inventory open and cart empty. |
 | Automation Candidate | No — manual baseline |
@@ -932,3 +998,4 @@ Design mapping: 52 functional requirements, 37 functional scenarios and 14 plann
 | Version | Description |
 |---|---|
 | 1.0 | Initial detailed manual test case baseline |
+| 1.1 | Address Day 03 review findings; preserve baseline IDs and execution scope |

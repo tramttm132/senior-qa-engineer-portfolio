@@ -8,8 +8,8 @@
 | Project | Senior QA Engineer Portfolio |
 | Application | SauceDemo |
 | Author | Tram Tran |
-| Version | 1.0 |
-| Status | Draft — pending self-review |
+| Version | 1.1 |
+| Status | Revised design — pending execution |
 | Activity | Day 03 — Task 03 |
 
 ## 2. Purpose and References
@@ -35,6 +35,8 @@ Use standard_user and secret_sauce for baseline tests, fictional customer data, 
 | Error Guessing (EG) | All critical workflows | Investigate likely failure modes |
 | Calculation Testing (CAL) | Order overview | Independently verify monetary arithmetic |
 | Functional / UI / Use Case | Display, navigation and E2E | Verify observable requirements not suited to the above techniques |
+
+EP, BVA, DT and ST are specification-based techniques; EG is experience-based. CAL, Functional, UI and Use Case are supplementary verification approaches.
 
 ## 4. Equivalence Partitioning
 
@@ -89,7 +91,7 @@ Y = yes; N = no; dash = irrelevant or not evaluated. Rules describe selected com
 | A6 | Y | N | — | — | — | Password required | TC-AUTH-006 |
 | A7 | N | N | — | — | — | Required-field feedback; no login | TC-AUTH-005 (variation) |
 
-Combined locked-account and wrong-password precedence is not specified; investigate separately if needed. TD-AUTH-001 through TD-AUTH-007 provide the corresponding data.
+Combined locked-account and wrong-password precedence is not specified; investigate under EXP-001 using locked_out_user / wrong_password; assert rejection only and record message precedence. TD-AUTH-001 through TD-AUTH-007 provide the corresponding data.
 
 ### 6.2 Checkout information
 
@@ -104,7 +106,7 @@ Combined locked-account and wrong-password precedence is not specified; investig
 | C7 | Y | N | N | Block and show feedback | Optional variation |
 | C8 | N | N | N | Block and show feedback | TC-CHK-002 / TD-CHK-005 variation |
 
-Execute C1–C4 and C8 in the baseline. C5–C7 are deferred combinations, not executed coverage. Exact error precedence for multiple missing fields is unconfirmed.
+Execute C1–C4 and C8 in the baseline. C5–C7 are explicitly deferred combinations (risk-based scope decision); planned rule coverage is 5/8 (62.5%), not execution coverage. Exact error precedence for multiple missing fields is unconfirmed.
 
 ## 7. State Transition Testing
 
@@ -173,7 +175,7 @@ Exploratory observations are not automatically defects. Record environment, step
 
 PR-013 is a critical product risk. Independently capture item prices and quantities from the cart, compare them with the order overview, and calculate expected values using integer cents or exact decimal arithmetic.
 
-- Expected subtotal = sum of unit price × quantity for every selected item.
+- Expected subtotal = sum of independently captured listing unit prices × expected quantity (one per distinct selection). Verify actual cart and overview quantities against that independent selection ledger before calculating.
 - Expected total = independently calculated subtotal + displayed tax.
 - Compare item identity, quantity, subtotal, tax display and total. Verify currency precision; do not infer the official tax rate (OQ-007).
 
@@ -185,6 +187,8 @@ PR-013 is a critical product risk. Independently capture item prices and quantit
 | CAL-004 | Cart versus overview | Same selected items, prices and quantities | TC-ORD-001 |
 
 The numbers are illustrative, not captured execution evidence. A correct total does not establish tax-rate correctness. Proposed automation extension: AUTO-013.
+
+EG-010 restart checks are required; persistence after cancellation remains observational where unspecified. EG-011 and CAL-003 use variation C with an actual removal before checkout. BVA-001 requires explicit empty-cart inspection.
 
 ## 10. Derived Manual Test Case Mapping
 
@@ -267,3 +271,4 @@ Execute critical cart integrity (PR-007), order information (PR-012), calculatio
 | Version | Author | Description |
 |---|---|---|
 | 1.0 | Tram Tran | Initial technique models and 40-case design mapping |
+| 1.1 | Tram Tran | Address Day 03 review findings; preserve baseline IDs and execution scope |
