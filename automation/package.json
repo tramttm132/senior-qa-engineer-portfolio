@@ -1,0 +1,25 @@
+{
+  "name": "senior-qa-engineer-portfolio",
+  "version": "1.0.0",
+  "description": "![Testing](https://img.shields.io/badge/Testing-Manual%20%26%20Automation-blue) ![Playwright](https://img.shields.io/badge/Automation-Playwright-green) ![Language](https://img.shields.io/badge/Language-TypeScript-blue) ![CI](https://img.shields.io/badge/CI-GitHub%20Actions-black)",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tramttm132/senior-qa-engineer-portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/tramttm132/senior-qa-engineer-portfolio/issues"
+  },
+  "homepage": "https://github.com/tramttm132/senior-qa-engineer-portfolio#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@types/node": "^26.6.12"
+  }
+}

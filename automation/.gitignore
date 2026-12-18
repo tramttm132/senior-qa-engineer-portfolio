@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Playwright execution artifacts
+test-results/
+playwright-report/
+playwright/.cache/
+blob-report/
+
+# Authentication state
+playwright/.auth/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
